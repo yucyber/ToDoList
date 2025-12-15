@@ -1,6 +1,6 @@
 .app-layout {
-  height: 932px;
-  width: 430px;
+  height: 100vh;
+  width: 100vw;
   transition: all 0.3s ease;
 }
 
@@ -48,10 +48,12 @@
     opacity: 1;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.7;
     transform: scale(0.95);
   }
+
   100% {
     opacity: 1;
     transform: scale(1);
@@ -66,6 +68,7 @@
     height: auto;
     margin-bottom: 16px;
   }
+
   100% {
     opacity: 0;
     transform: scale(0.9);
@@ -81,6 +84,7 @@
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -114,6 +118,7 @@
     opacity: 0;
     transform: translateY(-20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -129,6 +134,7 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -143,9 +149,11 @@
   0% {
     opacity: 0;
   }
+
   50% {
     opacity: 1;
   }
+
   100% {
     opacity: 0;
   }
@@ -161,6 +169,7 @@
     transform: translateY(10px);
     opacity: 0;
   }
+
   100% {
     transform: translateY(0);
     opacity: 1;
@@ -245,7 +254,7 @@
     min-width: 320px !important;
     max-width: 320px !important;
   }
-  
+
   .app-sider-right {
     width: 300px !important;
     min-width: 300px !important;
@@ -258,7 +267,7 @@
   .app-sider-right {
     display: none;
   }
-  
+
   .app-sider {
     width: 280px !important;
     min-width: 280px !important;
@@ -271,11 +280,11 @@
   .app-sider {
     display: none;
   }
-  
+
   .app-sider-right {
     display: none;
   }
-  
+
   .app-content {
     padding: 16px;
   }

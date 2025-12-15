@@ -1,135 +1,146 @@
 import React from 'react';
-import { Menu, Typography, Button, Divider } from 'antd';
-import { 
-  AppstoreOutlined, 
-  InboxOutlined, 
-  ClockCircleOutlined, 
-  CheckCircleOutlined, 
-  PlusOutlined, 
-  DeleteOutlined,
-  ExclamationCircleOutlined,
-  InfoCircleOutlined,
-  CheckOutlined
+import { Menu, Tag, Statistic, Typography } from 'antd';
+import {
+  InboxOutlined,
+  CheckCircleOutlined,
+  ClockCircleOutlined,
+  StarOutlined,
+  CalendarOutlined,
+  FilterOutlined
 } from '@ant-design/icons';
 import { useTodoStore } from '../store/todoStore';
 
-const { Title } = Typography;
+const { Title, Text } = Typography;
 
 const Sidebar: React.FC = () => {
-  const { 
-    setFilter, 
-    filter, 
-    deleteCompletedTodos,
-    fetchTodos
-  } = useTodoStore();
+  const { todos, filter, setFilter } = useTodoStore();
 
-  // 处理筛选切换
-  const handleFilterChange = (filterValue: string) => {
-    setFilter(filterValue);
-  };
+  // 计算各分类的任务数量
+  const totalTasks = todos.length;
+  const activeTasks = todos.filter(todo => !todo.completed).length;
+  const completedTasks = todos.filter(todo => todo.completed).length;
+  const importantTasks = todos.filter(todo => todo.priority === 'high').length;
 
-  // 处理清空已完成任务
-  const handleClearCompleted = () => {
-    deleteCompletedTodos();
-    fetchTodos();
+  // 处理分类点击
+  const handleMenuClick = (menuItem: { key: string }) => {
+    setFilter(menuItem.key as 'all' | 'active' | 'completed');
   };
 
   return (
-    <div className="sidebar">
-      {/* 应用标题 */}
-      <div style={{ padding: '16px' }}>
-        <Title level={4} style={{ margin: 0 }}>
-          任务分类
-        </Title>
+    <div className="sidebar-container" style={{ height: '100%', padding: '24px', display: 'flex', flexDirection: 'column' }}>
+      {/* 侧边栏标题 */}
+      <Title level={4} style={{ margin: 0, marginBottom: '24px' }}>
+        <FilterOutlined style={{ marginRight: '8px' }} />
+        任务分类
+      </Title>
+
+      {/* 任务统计概览 */}
+      <div style={{ marginBottom: '24px', padding: '16px', backgroundColor: '#f5f7fa', borderRadius: '8px' }}>
+        <Statistic
+          title="总任务数"
+          value={totalTasks}
+          valueStyle={{ color: '#4F46E5' }}
+          suffix={<Tag color="blue">全部</Tag>}
+          style={{ marginBottom: '16px' }}
+        />
+        <Statistic
+          title="未完成"
+          value={activeTasks}
+          valueStyle={{ color: '#f59e0b' }}
+          suffix={<Tag color="orange">活跃</Tag>}
+          style={{ marginBottom: '16px' }}
+        />
+        <Statistic
+          title="已完成"
+          value={completedTasks}
+          valueStyle={{ color: '#10b981' }}
+          suffix={<Tag color="green">完成</Tag>}
+        />
       </div>
 
-      {/* 任务分类菜单 */}
+      {/* 分类导航菜单 */}
       <Menu
         mode="inline"
         selectedKeys={[filter]}
-        style={{ borderRight: 0 }}
+        onClick={handleMenuClick}
+        style={{ flex: 1, borderRight: 0 }}
         items={[
           {
             key: 'all',
-            icon: <AppstoreOutlined />,
-            label: '所有任务',
-            onClick: () => handleFilterChange('all')
+            icon: <InboxOutlined />,
+            label: (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span>全部任务</span>
+                <Tag>{totalTasks}</Tag>
+              </div>
+            )
           },
           {
             key: 'active',
-            icon: <InboxOutlined />,
-            label: '待办任务',
-            onClick: () => handleFilterChange('active')
+            icon: <ClockCircleOutlined />,
+            label: (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span>未完成</span>
+                <Tag color="orange">{activeTasks}</Tag>
+              </div>
+            )
           },
           {
             key: 'completed',
             icon: <CheckCircleOutlined />,
-            label: '已完成任务',
-            onClick: () => handleFilterChange('completed')
+            label: (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span>已完成</span>
+                <Tag color="green">{completedTasks}</Tag>
+              </div>
+            )
+          },
+          {
+            type: 'divider'
+          },
+          {
+            key: 'important',
+            icon: <StarOutlined />,
+            label: (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span>重要任务</span>
+                <Tag color="red">{importantTasks}</Tag>
+              </div>
+            )
+          },
+          {
+            key: 'today',
+            icon: <CalendarOutlined />,
+            label: (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span>今天</span>
+                <Tag color="blue">0</Tag>
+              </div>
+            )
+          },
+          {
+            key: 'tomorrow',
+            icon: <CalendarOutlined />,
+            label: (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span>明天</span>
+                <Tag color="blue">0</Tag>
+              </div>
+            )
           }
         ]}
       />
 
-      <Divider style={{ margin: '16px 0' }} />
-
-      {/* 优先级筛选 */}
-      <div style={{ padding: '0 16px 16px' }}>
-        <Title level={5} style={{ margin: '0 0 12px 0' }}>
-          优先级筛选
-        </Title>
-        <Menu
-          mode="inline"
-          style={{ borderRight: 0 }}
-          items={[
-            {
-              key: 'high',
-              icon: <ExclamationCircleOutlined style={{ color: '#EF4444' }} />,
-              label: '高优先级',
-              onClick: () => handleFilterChange('high')
-            },
-            {
-              key: 'medium',
-              icon: <InfoCircleOutlined style={{ color: '#F59E0B' }} />,
-              label: '中优先级',
-              onClick: () => handleFilterChange('medium')
-            },
-            {
-              key: 'low',
-              icon: <CheckOutlined style={{ color: '#10B981' }} />,
-              label: '低优先级',
-              onClick: () => handleFilterChange('low')
-            }
-          ]}
-        />
-      </div>
-
-      <Divider style={{ margin: '16px 0' }} />
-
-      {/* 快捷操作 */}
-      <div style={{ padding: '0 16px 16px' }}>
-        <Title level={5} style={{ margin: '0 0 12px 0' }}>
-          快捷操作
-        </Title>
-        <Button
-          type="primary"
-          icon={<PlusOutlined />}
-          block
-          style={{ marginBottom: '8px' }}
-          onClick={() => {
-            // 这里可以添加创建任务的逻辑，比如打开模态框
-            console.log('创建任务');
-          }}
-        >
-          创建任务
-        </Button>
-        <Button
-          danger
-          icon={<DeleteOutlined />}
-          block
-          onClick={handleClearCompleted}
-        >
-          清空已完成
-        </Button>
+      {/* 快捷操作提示 */}
+      <div style={{ marginTop: '24px', padding: '16px', backgroundColor: '#f0f9ff', borderRadius: '8px', border: '1px solid #e0f2fe' }}>
+        <Text strong style={{ display: 'block', marginBottom: '8px' }}>快捷操作</Text>
+        <Text type="secondary" style={{ fontSize: '12px' }}>
+          • 点击分类快速筛选任务
+          <br />
+          • 查看任务统计概览
+          <br />
+          • 使用搜索框查找任务
+        </Text>
       </div>
     </div>
   );
