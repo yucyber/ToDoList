@@ -1,0 +1,22 @@
+{
+  "name": "todo-list-backend",
+  "version": "1.0.0",
+  "description": "Todo List API Backend",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "keywords": ["todo", "api", "koa"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "koa": "^2.15.0",
+    "koa-router": "^12.0.0",
+    "koa-bodyparser": "^4.4.1",
+    "koa-cors": "^0.0.16"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}

@@ -1,0 +1,289 @@
+.app-layout {
+  height: 932px;
+  width: 430px;
+  transition: all 0.3s ease;
+}
+
+/* 微交互和动画效果 */
+
+/* 按钮悬停效果 */
+.ant-btn {
+  transition: all 0.2s ease;
+}
+
+.ant-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.ant-btn:active {
+  transform: translateY(0);
+}
+
+/* 输入框聚焦效果 */
+.ant-input:focus,
+.ant-input-focused {
+  transform: scale(1.01);
+  transition: all 0.2s ease;
+}
+
+/* 卡片悬停效果 */
+.ant-card-hoverable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.ant-card {
+  transition: all 0.3s ease;
+}
+
+/* 任务项动画 */
+.todo-item-card {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+/* 任务完成动画 */
+@keyframes taskComplete {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 任务删除动画 */
+@keyframes taskDelete {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    height: auto;
+    margin-bottom: 16px;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+    height: 0;
+    margin-bottom: 0;
+    padding: 0;
+  }
+}
+
+/* 任务创建动画 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 主题切换动画 */
+.ant-layout,
+.ant-card,
+.ant-menu,
+.ant-input,
+.ant-btn,
+.ant-tag,
+.ant-select,
+.ant-date-picker {
+  transition: all 0.3s ease;
+}
+
+/* 侧边栏展开/折叠动画 */
+.ant-layout-sider {
+  transition: all 0.3s ease;
+}
+
+/* 通知提示动画 */
+.ant-notification-notice {
+  animation: notificationSlideIn 0.3s ease-out;
+}
+
+@keyframes notificationSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 加载动画 */
+.ant-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 淡入淡出动画 */
+.fade-in-out {
+  animation: fadeInOut 0.5s ease;
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 切换动画 */
+.slide-up-down {
+  animation: slideUpDown 0.3s ease;
+}
+
+@keyframes slideUpDown {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  background-color: #4F46E5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-content {
+  padding: 24px;
+  background-color: #f0f2f5;
+  overflow-y: auto;
+}
+
+/* 移除容器最大宽度限制，实现"充斥屏幕"效果 */
+.container {
+  max-width: none;
+  margin: 0;
+  width: 100%;
+}
+
+/* 侧边栏样式 */
+.app-sider {
+  background-color: #fff;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 右侧统计栏样式 */
+.app-sider-right {
+  background-color: #fff;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 边距工具类 */
+.mb-2 {
+  margin-bottom: 8px;
+}
+
+.mb-4 {
+  margin-bottom: 16px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.py-4 {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.py-8 {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+/* 覆盖Ant Design的一些样式 */
+.ant-card {
+  margin-bottom: 16px;
+}
+
+.ant-list-item {
+  padding: 0;
+  border: none;
+}
+
+/* 响应式设计 */
+
+/* 桌面端(≥1200px)：完整三栏布局 */
+@media (min-width: 1200px) {
+  .app-sider {
+    width: 320px !important;
+    min-width: 320px !important;
+    max-width: 320px !important;
+  }
+  
+  .app-sider-right {
+    width: 300px !important;
+    min-width: 300px !important;
+    max-width: 300px !important;
+  }
+}
+
+/* 平板端(768px-1199px)：两栏布局（隐藏右侧统计栏） */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .app-sider-right {
+    display: none;
+  }
+  
+  .app-sider {
+    width: 280px !important;
+    min-width: 280px !important;
+    max-width: 280px !important;
+  }
+}
+
+/* 移动端(<768px)：单栏布局（侧边栏转为抽屉菜单） */
+@media (max-width: 767px) {
+  .app-sider {
+    display: none;
+  }
+  
+  .app-sider-right {
+    display: none;
+  }
+  
+  .app-content {
+    padding: 16px;
+  }
+}
+
+/* 平板端和移动端通用样式 */
+@media (max-width: 1199px) {
+  .app-header {
+    padding: 0 16px;
+  }
+}
